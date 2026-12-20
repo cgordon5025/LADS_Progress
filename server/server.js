@@ -1,18 +1,23 @@
 require("dotenv").config();
-
+require("./models")
 const express = require('express');
 const session = require("express-session");
 const cors = require("cors");
 const { google } = require("googleapis");
 const crypto = require("crypto");
 const { saveBackup, loadBackup } = require("./services/googleDrive");
-// const { ApolloServer } = require('apollo-server-express');
-// const path = require('path');
-// const { typeDefs, resolvers } = require('./schemas');
-// const { authMiddleware } = require('./utils/auth')
 
-// const db = require('./config/connection');
+const routes = require("./routes")
+const sequelize = require("./config/connection");
 
+sequelize.authenticate()
+    .then(async () => {
+        console.log(await sequelize.getDatabaseName());
+        console.log("PostgreSQL connection established successfully.");
+    })
+    .catch((error) => {
+        console.error("Unable to connect to PostgreSQL:", error);
+    });
 const PORT = process.env.PORT || 5001;
 const app = express();
 app.use(cors({
@@ -123,6 +128,17 @@ app.get("/", (req, res) => {
         message: "LaDS Planner API is running"
     });
 });
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+// app.listen(PORT, () => {
+//     console.log(`Server running on port ${PORT}`);
+// });
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use(routes);
+
+sequelize.sync({ force: true }).then(async () => {
+    // await seedAll()
+    await app.listen(PORT, () => {
+        console.log(`App Listening on port ${PORT}`)
+    });
+})
