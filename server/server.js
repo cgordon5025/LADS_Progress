@@ -136,7 +136,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(routes);
 
-sequelize.sync({ force: true }).then(async () => {
+sequelize.sync({ alter: true }).then(async () => {
     // await seedAll()
     await app.listen(PORT, () => {
         console.log(`App Listening on port ${PORT}`)

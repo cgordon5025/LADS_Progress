@@ -12,7 +12,37 @@ const Character = sequelize.define("Character", {
         type: DataTypes.STRING,
         allowNull: false
     },
-   
+    height: {
+        type: DataTypes.STRING
+    },
+    sign: {
+        type: DataTypes.ENUM(
+            "Aquarius",
+            "Cancer",
+            "Taurus",
+            "Virgo",
+            "Sagittarius",
+            "Leo",
+            "Gemini",
+            "Scorpio",
+            "Aries",
+            "Capricorn",
+            "Libra",
+            "Pisces"
+        )
+    },
+    birthDay: { type: DataTypes.INTEGER },
+    birthMonth: { type: DataTypes.INTEGER },
+    job: {
+        type: DataTypes.STRING
+    },
+    evol: {
+        type: DataTypes.STRING
+    },
+    age: {
+        type: DataTypes.INTEGER
+    }
+
 });
 
 module.exports = Character;

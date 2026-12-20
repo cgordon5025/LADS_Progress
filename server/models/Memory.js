@@ -10,14 +10,14 @@ const Memory = sequelize.define("Memory", {
     },
     name: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: false,
+        unique: "Memories_name_unique"
     },
     character_id: {
         type: DataTypes.UUID,
         allowNull: false,
-        unique: "unique_user_memory",
         references: {
-            model: "Memories",
+            model: "Characters",
             key: "id",
         },
     },
@@ -26,10 +26,11 @@ const Memory = sequelize.define("Memory", {
             "Solo",
             "Myth",
             "Seasonal",
-            "Promise"
+            "Promise",
+            "Birthday"
         ),
     },
-    seasonalBanner: {
+    bannerName: {
         type: DataTypes.STRING
     },
     stellactrum: {

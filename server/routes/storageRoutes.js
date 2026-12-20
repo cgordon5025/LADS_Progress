@@ -29,6 +29,9 @@ router.post("/test-upload", async (req, res) => {
         });
     }
 });
+
+//upload files after manually uploading to CloudFlare- this is present such that we can generate ids within our own db
+
 router.post("/upload-files", async (req, res) => {
     try {
         const { files } = req.body;
