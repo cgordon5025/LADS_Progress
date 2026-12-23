@@ -8,6 +8,11 @@ const User = sequelize.define("User", {
         defaultValue: DataTypes.UUIDV4,
         primaryKey: true,
     },
+    googleId: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        unique: true
+    },
     username: {
         type: DataTypes.STRING,
         allowNull: false

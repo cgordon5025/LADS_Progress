@@ -4,9 +4,17 @@ const { Character } = require("../models");
 
 router.post("/new-char", async (req, res) => {
     try {
-        const { name, height, sign, birthday, job, evol, age } = req.body;
+        const { id, name, height, sign, birthday, birthMonth, job, evol, age } = req.body;
         const newChar = await Character.create({
-            ...req.body
+            id,
+            name,
+            height,
+            sign,
+            birthday,
+            birthMonth,
+            job,
+            evol,
+            age
         })
         res.status(200).json(newChar);
     } catch (err) {

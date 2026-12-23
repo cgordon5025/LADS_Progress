@@ -48,6 +48,7 @@ router.post("/upload-files", async (req, res) => {
 
             // Create database record
             const newFile = await File.create({
+                id: file.id ?? null,
                 category: file.category,
                 fileName: file.fileName,
                 mimeType: "image/jpeg",
