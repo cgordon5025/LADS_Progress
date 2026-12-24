@@ -1,19 +1,19 @@
 const express = require("express");
 const router = express.Router();
 
-const authService = require("../services/authService");
+const { googleLogin } = require("../services/authService");
 
-router.post("/google", async (req, res) => {
+router.post("/google/login", async (req, res) => {
     try {
         const { credential } = req.body;
 
-        const result = await authService.googleLogin(credential);
+        const result = await googleLogin(credential);
 
         res.json(result);
-
     } catch (error) {
+        console.error(error);
         res.status(401).json({
-            error: error.message
+            error: "Google login failed"
         });
     }
 });

@@ -1,12 +1,12 @@
 const UserMemory = require("../../models/UserMemory");
 const Memory = require("../../models/Memory");
 const Character = require("../../models/Character");
-
+const { getUserMemoriesByUserId, getUserMemoryById, acquireUserMemory, levelUpUserMemory } = require("../../services/userMemoryService");
 const userMemoryResolver = {
     Query: {
         getUserMemories: async (_, { userId }) => {
             try {
-                const userMemories = await UserMemory.findAll({ where: { user_id: userId } });
+                const userMemories = await getUserMemoriesByUserId(userId);
                 return userMemories;
             } catch (error) {
                 console.error("Error fetching user memories:", error);
@@ -26,10 +26,7 @@ const userMemoryResolver = {
     Mutation: {
         acquireUserMemory: async (_, { user_id, memory_id }) => {
             try {
-                const newUserMemory = await UserMemory.create({
-                    user_id,
-                    memory_id,
-                });
+                const newUserMemory = await acquireUserMemory(user_id, memory_id);
                 return newUserMemory;
             } catch (error) {
                 console.error("Error acquiring user memory:", error);
@@ -38,14 +35,7 @@ const userMemoryResolver = {
         },
         levelUpUserMemory: async (_, { id, rank, level, ascension }) => {
             try {
-                const levelUpMemory = await UserMemory.findByPk(id);
-                if (!levelUpMemory) {
-                    throw new Error("User memory not found");
-                }
-                if (rank !== undefined) levelUpMemory.rank = rank;
-                if (level !== undefined) levelUpMemory.level = level;
-                if (ascension !== undefined) levelUpMemory.ascension = ascension;
-                await levelUpMemory.save();
+                const levelUpMemory = await levelUpUserMemory(id, rank, level, ascension);
                 return levelUpMemory;
             } catch (error) {
                 console.error("Error leveling up user memory:", error);
@@ -55,3 +45,4 @@ const userMemoryResolver = {
     }
 }
 
+module.exports = userMemoryResolver;

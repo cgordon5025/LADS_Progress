@@ -28,6 +28,7 @@ const UserMemory = sequelize.define("UserMemory", {
     },
     acquired: {
         type: DataTypes.BOOLEAN,
+        default: false
     },
     rank: {
         type: DataTypes.INTEGER, //0-3
