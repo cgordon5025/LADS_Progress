@@ -18,6 +18,7 @@ router.post("/new-memory/bulk", async (req, res) => {
         const uploadedMems = [];
         for (const memory of memories) {
             const newMemory = await Memory.create({
+                id: memory.id ?? null,
                 name: memory.name,
                 character_id: memory.character_id,
                 bannerType: memory.bannerType,

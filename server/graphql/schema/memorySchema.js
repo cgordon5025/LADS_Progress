@@ -19,7 +19,7 @@ const memorySchema = `
 
     extend type Query {
         getMemories: [Memory!]!
-        getMemory(id: ID!): Memory
+        getMemoryById(id: ID!): Memory
     }
 `;
 

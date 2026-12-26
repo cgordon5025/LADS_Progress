@@ -36,8 +36,10 @@ const SCOPES = [
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(cors({
-    origin: "http://localhost:3000",
-    credentials: true
+    origin: "https://localhost:3000",
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }))
 
 app.use(session({
@@ -146,9 +148,11 @@ async function startServer() {
 
         await server.start();
 
-        app.use("/graphql", expressMiddleware(server, {
-            context: async ({ req, res }) => createContext({ req, res })
-        }));
+        app.use("/graphql",
+
+            expressMiddleware(server, {
+                context: async ({ req, res }) => createContext({ req, res })
+            }));
 
         app.listen(PORT, () => {
             console.log(`App Listening on port ${PORT}`);

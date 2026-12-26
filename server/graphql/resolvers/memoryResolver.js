@@ -13,7 +13,7 @@ const memoryResolver = {
                 throw new Error("Failed to fetch memories");
             }
         },
-        getMemory: async (_, { id }) => {
+        getMemoryById: async (_, { id }) => {
             try {
                 const memory = await getMemoryById(id);
                 return memory;
